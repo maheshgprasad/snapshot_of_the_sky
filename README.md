@@ -39,4 +39,3 @@ Open [127.0.0.1:8081](http://127.0.0.1:8081). Keep the terminal open. Ctrl+C sto
 ## Tests
 
 Run `python -m unittest discover -v` inside the virtual environment. The longitude fixture uses Astronomy Engine 2.1.19 at 2000-01-01 12:00 UTC with a 0.01° tolerance after ayanamsha adjustment. Other checks cover cusp indexing, node opposition, time conversion, dasha balance, Bhava Chalit mapping, chart geometry and GeoNames lookup. `node tests/test_charts.mjs` checks the square drawings.
-
