@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot of the Sky</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("snapshot-theme")||"dark"}catch(e){}</script>
+</head>
+<body>
+<header><h1><em>✧</em> Snapshot of the Sky</h1>
+<nav class="no-print" aria-label="Background"><button id="theme-dark" type="button">Dark</button><button id="theme-light" type="button">Light</button></nav>
+</header>
+<details id="settings" class="no-print"><summary id="summary">Birth details</summary>
+<form id="profile">
+<label class="place-field grow">Location
+<input id="place" type="search" placeholder="Search city or town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="place-results" aria-autocomplete="list" value="Bengaluru, Karnataka, India">
+<div id="place-results" role="listbox" hidden></div>
+</label>
+<label>Local birth time<input name="birth" type="datetime-local" step="1" required value="2000-01-01T12:00"></label>
+<label>Latitude °N<input name="lat" type="number" step="any" required value="12.9716"></label>
+<label>Longitude °E<input name="lon" type="number" step="any" required value="77.5946"></label>
+<label>Time zone<input name="zone" required value="Asia/Kolkata"></label>
+<label>Ayanamsha<select name="mode"><option>KP</option><option>Lahiri</option></select></label>
+<button>Apply chart</button>
+</form>
+<p>Search uses the GeoNames city list. Choosing a city fills latitude, longitude and time zone; those fields stay editable. Example location is Bengaluru. Use negative values for south or west. Both times use the birth time zone.</p>
+</details>
+<div class="row no-print" style="margin-top:16px"><span id="asc"></span>
+<nav>Snapshot <input aria-label="Snapshot time" id="target" type="datetime-local" step="1"><button id="now" type="button">Now</button></nav></div>
+<div role="alert" id="error"></div>
+<div id="output" hidden>
+<p id="print-banner" class="print-only"></p>
+<main>
+<section data-print="birth">
+<div class="row"><h2 id="sky-title">Bhava Chalit</h2>
+<nav class="no-print">
+<button id="shape-chalit" type="button">Bhava Chalit</button>
+<button id="shape-wheel" type="button">Skywheel</button>
+</nav></div>
+<svg id="sky-square" class="chart" aria-label="Bhava Chalit chart"></svg>
+<svg viewBox="-260 -260 520 520" id="wheel" class="is-off" aria-label="Zodiac and natal Placidus houses"></svg>
+<div id="readout"></div>
+<p id="sky-note">Choose a planet to inspect it. Dots mark exact positions. Spokes show natal house boundaries, starting with the Ascendant at left.</p>
+</section>
+<section data-print="dasha"><div class="row"><h2>Vimshottari</h2><small>Active periods</small></div>
+<div id="cards"></div><div id="timeline"></div><p id="note"></p>
+<div id="dasha-print" class="print-only"></div></section>
+</main>
+<div class="row tools no-print">
+<nav aria-label="Chart style">
+<button id="south" type="button">South Indian</button>
+<button id="north" type="button">North Indian</button>
+</nav>
+<label class="toggle"><input id="changes" type="checkbox" checked> Highlight house changes</label>
+</div>
+<div class="pair">
+<section data-print="rashi"><div class="row"><h2>Rashi chart</h2><small>D1</small></div>
+<svg id="rashi" class="chart" aria-label="Rashi chart"></svg>
+<p id="rashi-note"></p></section>
+<section data-print="transit"><div class="row"><h2>Transit chart</h2><small>Snapshot in natal bhavas</small></div>
+<svg id="transit-chart" class="chart" aria-label="Transit planets in natal Bhava Chalit houses"></svg>
+<p id="transit-note"></p></section>
+</div>
+<section data-print="planet">
+<div class="row"><h2 id="facts-kicker">Natal planet</h2><small>Selected body</small></div>
+<div class="facts" id="facts"></div>
+</section>
+<div class="pair">
+<section data-print="planets"><div class="row"><h2>Planets</h2><small>House comparison</small></div>
+<p id="planet-caption"></p><div class="scroll"><table id="grid"></table></div></section>
+<section data-print="cusps"><div class="row"><h2>Natal cusps</h2><small>Sub lords</small></div>
+<p>Each cusp starts a natal house. Star lord and sub lord follow the cusp longitude.</p>
+<div class="scroll"><table id="cusps"></table></div></section>
+</div>
+<section class="no-print" id="export">
+<div class="row"><h2>Export PDF</h2><small>Choose what to include</small></div>
+<p>Tick the parts you want, then use the print dialog to save a PDF.</p>
+<div class="export-picks">
+<label class="toggle"><input type="checkbox" data-export="birth" checked> Birth chart</label>
+<label class="toggle"><input type="checkbox" data-export="dasha" checked> Vimshottari</label>
+<label class="toggle"><input type="checkbox" data-export="rashi" checked> Rashi chart</label>
+<label class="toggle"><input type="checkbox" data-export="transit" checked> Transit chart</label>
+<label class="toggle"><input type="checkbox" data-export="planet" checked> Selected planet</label>
+<label class="toggle"><input type="checkbox" data-export="planets" checked> Planet table</label>
+<label class="toggle"><input type="checkbox" data-export="cusps" checked> Natal cusps</label>
+</div>
+<button id="export-pdf" type="button">Export PDF</button>
+<p id="export-note" role="alert"></p>
+</section>
+<footer>Swiss Ephemeris · Mean lunar nodes · Placidus · 365.25 days per dasha year · GeoNames locations · Local calculations</footer>
+</div>
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
