@@ -24,15 +24,15 @@ function path(points) {
 
 export function renderNorth(svg, model, onSelect) {
   svg.setAttribute("viewBox", "-4 -4 408 408")
-  let html = `<rect x="-4" y="-4" width="408" height="408" fill="#0b1426"/>`
+  let html = `<rect class="sheet" x="-4" y="-4" width="408" height="408"/>`
   for (const house of NORTH_HOUSES) {
     const sign = (model.ascSign + house.house - 1) % 12
     const lagna = house.house === 1
     const group = model.kind === "rashi"
       ? model.planets.filter(planet => planet.whole === house.house)
       : model.planets.filter(planet => planet.house === house.house)
-    html += `<path d="${path(house.points)}" fill="#101c33" stroke="${lagna ? "#bd9b60" : "#31425c"}" stroke-width="${lagna ? 1.8 : 1}"/>`
-    html += `<text x="${house.sign[0]}" y="${house.sign[1]}" fill="${lagna ? "#f6cf87" : "#a1b2ca"}" font-size="11">${SIGN3[sign]}${lagna ? " · Asc" : ""}</text>`
+    html += `<path class="cell${lagna ? " asc" : ""}" d="${path(house.points)}"/>`
+    html += `<text class="sign${lagna ? " asc" : ""}" x="${house.sign[0]}" y="${house.sign[1]}" font-size="11">${SIGN3[sign]}${lagna ? " · Asc" : ""}</text>`
     html += planetGlyphs(planetItems(group, sign), house.box, {
       selected: model.selected, highlight: model.highlight, showSign: model.kind === "chalit", showDegree: model.kind === "chalit", fontBase: 10
     })

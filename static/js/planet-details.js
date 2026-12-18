@@ -24,8 +24,8 @@ export function renderDetails({data, selected, degree, dms, signs, signIndex, on
     ["Transit bhava", String(sky.house), sky.whole !== sky.house]
   ]
   $("facts").innerHTML = facts.map(([name, value, gold]) =>
-    `<div><small>${esc(name)}</small><span class="value${gold ? " gold" : ""}">${esc(value)}</span></div>`).join("")
-  $("planet-caption").textContent = "Birth positions in natal houses. Gold marks a Bhava Chalit house that differs from the whole-sign house. ℞ indicates retrograde motion."
+    `<div><small>${esc(name)}</small><span class="value${gold ? " changed" : ""}">${esc(value)}</span></div>`).join("")
+  $("planet-caption").textContent = "Birth positions in natal houses. Underlined values are a Bhava Chalit house that differs from the whole-sign house. ℞ indicates retrograde motion."
   const headings = ["Planet", "Position", "Nakshatra", "Pada", "Star lord", "Sub lord", "Rashi house", "Chalit house", "Movement"]
   $("grid").innerHTML = "<tr>" + headings.map(heading => `<th>${heading}</th>`).join("") + "</tr>" + planets.map((row, index) => {
     const move = houseShift(row.whole, row.house)

@@ -1,6 +1,7 @@
 import { renderSouth } from "../static/js/south-indian-chart.js"
 import { renderNorth } from "../static/js/north-indian-chart.js"
 import { chosenKeys, applyPrintSelection } from "../static/js/export-pdf.js"
+import { dashaPrintHtml } from "../static/js/dasha.js"
 
 const picks = chosenKeys([
   {checked: true, dataset: {export: "birth"}},
@@ -18,6 +19,16 @@ if (sections[0].classList.has("print-omit") || !sections[1].classList.has("print
   throw new Error("PDF omit flags do not match the selection")
 }
 if (applyPrintSelection(sections, [])) throw new Error("An empty PDF selection was accepted")
+
+const dasha = dashaPrintHtml([
+  [["Ketu", 1, 2, true], ["Venus", 2, 3, false]],
+  [["Sun", 1, 2, false], ["Moon", 2, 3, true]],
+  [["Mars", 4, 5, true], ["Rahu", 5, 6, false]]
+], ["Mahadasha", "Antardasha", "Pratyantardasha"], t => "t" + t)
+for (const label of ["Mahadasha", "Antardasha", "Pratyantardasha", "Venus", "Moon", "Rahu"]) {
+  if (!dasha.includes(label)) throw new Error("PDF dasha is missing " + label)
+}
+if ((dasha.match(/<h3>/g) || []).length !== 3) throw new Error("PDF dasha must list all three levels")
 
 function classList() {
   const names = new Set()
@@ -73,8 +84,8 @@ if (cellText(southChalit.innerHTML, "Ari").includes(">Su<")) throw new Error("Ch
 if (!taurus.includes(">Ari 12°00′</tspan>")) throw new Error("Actual rashi degree was not shown beside the Chalit planet")
 if (!visible(taurus).includes("12°00′") || !visible(taurus).includes("18°00′")) throw new Error("Bhava Chalit degrees missing")
 if (visible(aries).includes("12°00′")) throw new Error("Rashi chart should not repeat Bhava Chalit degrees")
-if (!southChalit.innerHTML.includes('fill="#f6cf87"') || !southChalit.innerHTML.includes('fill="#95fff0"')) {
-  throw new Error("House-change gold or selection teal missing")
+if (!southChalit.innerHTML.includes('class="body changed"') || !southChalit.innerHTML.includes('class="body selected"')) {
+  throw new Error("House-change or selection mark missing")
 }
 
 const north = svg()

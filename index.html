@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snapshot of the Sky</title>
 <link rel="stylesheet" href="/static/css/styles.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("snapshot-theme")||"dark"}catch(e){}</script>
 </head>
 <body>
-<header><h1><em>✧</em> Snapshot of the Sky</h1><small>Sidereal astrology</small></header>
+<header><h1><em>✧</em> Snapshot of the Sky</h1>
+<nav class="no-print" aria-label="Background"><button id="theme-dark" type="button">Dark</button><button id="theme-light" type="button">Light</button></nav>
+</header>
 <details id="settings" class="no-print"><summary id="summary">Birth details</summary>
 <form id="profile">
 <label class="place-field grow">Location
@@ -38,10 +41,11 @@
 <svg id="sky-square" class="chart" aria-label="Bhava Chalit chart"></svg>
 <svg viewBox="-260 -260 520 520" id="wheel" class="is-off" aria-label="Zodiac and natal Placidus houses"></svg>
 <div id="readout"></div>
-<p id="sky-note">Choose a planet to inspect it. Gold dots mark exact positions. Spokes show natal house boundaries, starting with the Ascendant at left.</p>
+<p id="sky-note">Choose a planet to inspect it. Dots mark exact positions. Spokes show natal house boundaries, starting with the Ascendant at left.</p>
 </section>
 <section data-print="dasha"><div class="row"><h2>Vimshottari</h2><small>Active periods</small></div>
-<div id="cards"></div><div id="timeline"></div><p id="note"></p></section>
+<div id="cards"></div><div id="timeline"></div><p id="note"></p>
+<div id="dasha-print" class="print-only"></div></section>
 </main>
 <div class="row tools no-print">
 <nav aria-label="Chart style">

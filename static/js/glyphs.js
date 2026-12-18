@@ -14,18 +14,17 @@ export function planetGlyphs(items, box, {selected, highlight, showSign, showDeg
     const cx = x + (col + 0.5) * (w / cols)
     const cy = y + (row + 0.5) * (h / rows)
     const on = item.index === selected
-    const nameFill = on ? "#95fff0" : highlight && item.changed ? "#f6cf87" : "#f3eee3"
-    const signFill = highlight && item.changed ? "#f6cf87" : "#a1b2ca"
+    const changed = highlight && item.changed
     const label = item.abbrev + (item.retro ? " ℞" : "")
     const place = showSign ? esc(item.signAbbr) + (showDegree ? " " + esc(item.degree) : "") : (showDegree ? esc(item.degree) : "")
-    const sign = place ? `<tspan fill="${signFill}" dx="4">${place}</tspan>` : ""
+    const sign = place ? `<tspan class="place" dx="4">${place}</tspan>` : ""
     const rw = w / cols
-    const stroke = on && highlight && item.changed ? "#f6cf87" : on ? "#95fff0" : "none"
     const body = `${esc(label)}${sign}`
-    html += `<g class="body" data-index="${item.index}" tabindex="0" role="button" aria-label="${esc(item.aria)}">` +
+    const mark = ["body", on ? "selected" : "", changed ? "changed" : ""].filter(Boolean).join(" ")
+    html += `<g class="${mark}" data-index="${item.index}" tabindex="0" role="button" aria-label="${esc(item.aria)}">` +
       `<title>${esc(item.title)}</title>` +
-      `<rect x="${cx - rw / 2 + 1}" y="${cy - (h / rows) / 2 + 1}" width="${Math.max(0, rw - 2)}" height="${Math.max(0, h / rows - 2)}" fill="${on ? "#196860" : "transparent"}" stroke="${stroke}" rx="6"/>` +
-      `<text x="${cx}" y="${cy}" fill="${nameFill}" font-size="${font}">${body}</text></g>`
+      `<rect x="${cx - rw / 2 + 1}" y="${cy - (h / rows) / 2 + 1}" width="${Math.max(0, rw - 2)}" height="${Math.max(0, h / rows - 2)}" rx="6"/>` +
+      `<text x="${cx}" y="${cy}" font-size="${font}">${body}</text></g>`
   })
   return html
 }

@@ -9,6 +9,17 @@ import { bindPlaces } from "./places.js"
 import { bindExport } from "./export-pdf.js"
 
 const $ = id => document.getElementById(id)
+
+function applyTheme(theme) {
+  const next = theme === "light" ? "light" : "dark"
+  document.documentElement.dataset.theme = next
+  try { localStorage.setItem("snapshot-theme", next) } catch (error) {}
+  $("theme-dark").classList.toggle("active", next === "dark")
+  $("theme-light").classList.toggle("active", next === "light")
+}
+applyTheme(document.documentElement.dataset.theme || "dark")
+$("theme-dark").onclick = () => applyTheme("dark")
+$("theme-light").onclick = () => applyTheme("light")
 const levels = ["Mahadasha", "Antardasha", "Pratyantardasha"]
 let profile = Object.fromEntries(new FormData($("profile")))
 let data, selected = 1, level = 2, seq = 0
@@ -48,7 +59,7 @@ function render(options = {}) {
   $("sky-square").classList.toggle("is-off", shape !== "chalit")
   $("sky-title").textContent = shape === "wheel" ? "Skywheel" : "Bhava Chalit"
   $("sky-note").textContent = shape === "wheel"
-    ? "The circular sky is here to explore. Gold dots mark exact positions. Spokes show natal house boundaries, starting with the Ascendant at left."
+    ? "The circular sky is here to explore. Dots mark exact positions. Spokes show natal house boundaries, starting with the Ascendant at left."
     : "Natal Placidus bhavas on the " + (style === "south" ? "South Indian" : "North Indian") + " layout. Degrees are the planet’s position inside its own rashi."
   const draw = style === "south" ? renderSouth : renderNorth
   const natal = chartModel("chalit", "natal")
