@@ -22,10 +22,10 @@ py -3.12 -m venv .venv
 
 Open [127.0.0.1:8081](http://127.0.0.1:8081). Keep the terminal open. Ctrl+C stops the server. Keep this single-user server on loopback. Swiss Ephemeris sidereal mode is process-wide.
 
-1. Expand **Birth details**. Enter the local date and time, decimal coordinates, IANA time zone and ayanamsha. Apply the chart.
-2. Change **Snapshot** to inspect an instant from birth onward. Switch to **Transits** to see that sky against natal houses. Select a marker to read its placement. Distances from the center separate labels and have no astronomical meaning.
+1. Expand **Birth details**. Search for a city to fill latitude, longitude and time zone from GeoNames, or type the coordinates yourself. Enter the local date and time and ayanamsha, then apply the chart.
+2. The main chart is the natal **Bhava Chalit**. **Skywheel** swaps into that same space when you want the circular sky. Change **Snapshot** to move the transit chart below, which places that moment’s planets in the natal bhavas. Degrees inside a Bhava Chalit compartment are the planet’s position in its own rashi. Select a planet in any chart to read it everywhere. On the skywheel, distances from the center separate labels and have no astronomical meaning.
 3. Select a dasha card for its nine-period sequence. The highlighted row contains the snapshot instant. The full period can start before birth.
-4. Compare whole-sign and Bhava Chalit placements or select **Natal cusps** for the twelve house starts and their lords.
+4. Compare the Rashi chart with the Bhava Chalit chart. **Highlight house changes** turns planets gold when the Placidus bhava differs from the whole-sign house. The tables keep the longitude, nakshatra, lords, house comparison and natal cusps.
 
 ## Calculation choices
 
@@ -34,8 +34,9 @@ Open [127.0.0.1:8081](http://127.0.0.1:8081). Keep the terminal open. Ctrl+C sto
 - [Vimshottari](https://samvat.in/learn/vimshottari-dasha/) uses 27 equal nakshatras and 365.25-day years. Elapsed fraction of the natal Moon's nakshatra determines elapsed Mahadasha. Children begin with the parent lord and receive their years divided by 120 as a fraction of the parent duration. Period ends are exclusive. KP sub-lords use the same proportions within each star.
 - Both clocks use the birth zone. Dates span 1800–2200. Repeated daylight saving times use the first occurrence. Skipped times are rejected. Historical clock records, node, house, year and ayanamsha settings can change comparisons with other software.
 - Astrology labels describe traditional calculations. No event prediction is provided.
+- City search uses the GeoNames `cities15000` list, with region and country names from the same dump, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coordinates are the populated-place location rounded to four decimal places, and the time zone is the GeoNames IANA zone. See `data/ATTRIBUTION.txt`.
 
 ## Tests
 
-Run `python -m unittest -v` inside the virtual environment. The longitude fixture uses Astronomy Engine 2.1.19 at 2000-01-01 12:00 UTC with a 0.01° tolerance after ayanamsha adjustment. Other checks cover cusp indexing, node opposition, time conversion, dasha balance and boundary transitions.
-# snapshot_of_the_sky
+Run `python -m unittest discover -v` inside the virtual environment. The longitude fixture uses Astronomy Engine 2.1.19 at 2000-01-01 12:00 UTC with a 0.01° tolerance after ayanamsha adjustment. Other checks cover cusp indexing, node opposition, time conversion, dasha balance, Bhava Chalit mapping, chart geometry and GeoNames lookup. `node tests/test_charts.mjs` checks the square drawings.
+
