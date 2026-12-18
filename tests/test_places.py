@@ -63,6 +63,8 @@ class ServerTests(unittest.TestCase):
         self.assertIn(b"Bhava Chalit", body)
         self.assertIn(b"Skywheel", body)
         self.assertIn(b"transit-chart", body)
+        self.assertIn(b"Export PDF", body)
+        self.assertIn(b'data-export="cusps"', body)
         self.assertIn(b'id="wheel"', body)
         status, content, body = self.get("/static/js/sky-wheel.js")
         self.assertEqual(status, 200)

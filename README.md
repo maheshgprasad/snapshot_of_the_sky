@@ -26,6 +26,7 @@ Open [127.0.0.1:8081](http://127.0.0.1:8081). Keep the terminal open. Ctrl+C sto
 2. The main chart is the natal **Bhava Chalit**. **Skywheel** swaps into that same space when you want the circular sky. Change **Snapshot** to move the transit chart below, which places that moment’s planets in the natal bhavas. Degrees inside a Bhava Chalit compartment are the planet’s position in its own rashi. Select a planet in any chart to read it everywhere. On the skywheel, distances from the center separate labels and have no astronomical meaning.
 3. Select a dasha card for its nine-period sequence. The highlighted row contains the snapshot instant. The full period can start before birth.
 4. Compare the Rashi chart with the Bhava Chalit chart. **Highlight house changes** turns planets gold when the Placidus bhava differs from the whole-sign house. The tables keep the longitude, nakshatra, lords, house comparison and natal cusps.
+5. Under **Export PDF**, tick the charts and tables you want, then save from the browser print dialog.
 
 ## Calculation choices
 

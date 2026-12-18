@@ -47,6 +47,17 @@ tr.pick.selected td{background:#183b44;color:#92ebde}
 #error{color:#ffa999}
 footer{color:#93a6c1;margin:20px 0;font-size:13px}
 .tools{margin-top:16px}
+.export-picks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}
+.print-only{display:none}
+@media print{
+  body{max-width:none;padding:12px;background:#fff}
+  .print-only{display:block;margin:0 0 12px;color:#1c2433}
+  .no-print,.print-omit,#error,footer{display:none !important}
+  main,.pair{display:block}
+  section{break-inside:avoid;background:#0e192c;color:#f3eee3}
+  .chart,#wheel{max-height:none}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 @media(max-width:850px){
   main,.pair{display:block}
   body{padding:12px}

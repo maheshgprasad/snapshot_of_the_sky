@@ -6,6 +6,7 @@ import { indexedPlanets, chartCopy } from "./bhava-chalit.js"
 import { renderDasha } from "./dasha.js"
 import { renderDetails } from "./planet-details.js"
 import { bindPlaces } from "./places.js"
+import { bindExport } from "./export-pdf.js"
 
 const $ = id => document.getElementById(id)
 const levels = ["Mahadasha", "Antardasha", "Pratyantardasha"]
@@ -117,5 +118,6 @@ $("north").onclick = () => { style = "north"; render({dasha: false}) }
 $("changes").onchange = () => { highlight = $("changes").checked; render({dasha: false}) }
 
 bindPlaces()
+bindExport()
 now()
 refresh()

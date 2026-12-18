@@ -1,5 +1,31 @@
 import { renderSouth } from "../static/js/south-indian-chart.js"
 import { renderNorth } from "../static/js/north-indian-chart.js"
+import { chosenKeys, applyPrintSelection } from "../static/js/export-pdf.js"
+
+const picks = chosenKeys([
+  {checked: true, dataset: {export: "birth"}},
+  {checked: false, dataset: {export: "dasha"}},
+  {checked: true, dataset: {export: "transit"}}
+])
+if (picks.join(",") !== "birth,transit") throw new Error("PDF selection did not keep the ticked parts")
+const sections = [
+  {dataset: {print: "birth"}, classList: classList()},
+  {dataset: {print: "dasha"}, classList: classList()},
+  {dataset: {print: "transit"}, classList: classList()}
+]
+if (!applyPrintSelection(sections, picks)) throw new Error("A non-empty PDF selection was rejected")
+if (sections[0].classList.has("print-omit") || !sections[1].classList.has("print-omit") || sections[2].classList.has("print-omit")) {
+  throw new Error("PDF omit flags do not match the selection")
+}
+if (applyPrintSelection(sections, [])) throw new Error("An empty PDF selection was accepted")
+
+function classList() {
+  const names = new Set()
+  return {
+    toggle(name, on) { if (on) names.add(name); else names.delete(name) },
+    has(name) { return names.has(name) }
+  }
+}
 
 function svg() {
   return {
